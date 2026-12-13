@@ -655,6 +655,8 @@ int tegra_dc_program_mode(struct tegra_dc *dc, struct tegra_dc_mode *mode)
 		}
 
 		pclk = rate / ((div + 2) / 2 * 10 + ((div + 2) % 2) * 5) * 10;
+		if (skip_pclk_check && pclk)
+			mode->pclk = pclk;
 	}
 
 	dev_info(&dc->ndev->dev,
